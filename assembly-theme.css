@@ -1,0 +1,378 @@
+/* Shared workbench surfaces and the package assembly viewer. */
+.pkg-boardnav{display:inline-flex;gap:4px;align-items:center;padding:4px;margin:0 0 10px;border:1px solid #3c505d;border-radius:7px;background:#101a24}
+.pkg-boardnav button{padding:6px 14px;font-size:14px;border-color:transparent;background:transparent}
+.pkg-test{border-block:1px solid #374d59;padding:12px 0;display:grid;gap:9px}.pkg-test[hidden]{display:none}
+.pkg-test small{color:#aabdc8;line-height:1.4}.pkg-signals{display:grid;gap:4px;max-height:210px;overflow:auto}
+.pkg-signal{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px;align-items:center}.pkg-signal button{font-size:12px;min-height:28px;text-align:left}.pkg-signal output{font:600 14px var(--mono);color:#a8e2bd;text-align:center}
+.pkg-grid:has(.pkg-test:not([hidden])) .pkg-inspector{max-height:clamp(375px,64dvh,765px);overflow:auto}
+@media(max-width:680px){.pkg-grid:has(.pkg-test:not([hidden])) .pkg-inspector{max-height:none}}
+#previewDock[hidden], .pv-follow[hidden] { display:none }
+#previewDock .preview-choice {display:flex;align-items:center;gap:8px;padding:9px 10px;margin:0}
+#previewDock .preview-choice select {flex:1}
+#previewDock .mini-silicon .physical-lab {display:block;padding:0}
+#previewDock .mini-silicon .physical-lab > :not(.ph-workarea), #previewDock .mini-silicon .ph-viewtools, #previewDock .mini-silicon .ph-fighead, #previewDock .mini-silicon figcaption {display:none}
+#previewDock .mini-silicon .ph-workarea,#previewDock .mini-silicon .ph-figure {padding:0;border:0}
+#previewDock .mini-silicon .ph-stackscene {height:200px}
+.pkg-hover:not(:empty) {position:absolute;bottom:42px;right:12px;pointer-events:none;background:#0a1626ed;border:1px solid #497468;color:#c7f7e9;font:12px var(--mono);padding:4px 8px;border-radius:4px}
+.pkg-legend span::before {content:"";width:8px;height:8px;border-radius:2px;background:#77a3b7}
+.pkg-legend span[data-legend="bond"]::before {background:#dfbc75}
+.pkg-legend span[data-legend="lead"]::before {background:#adbfc9}
+.pv .pv-follow {padding:8px 12px;color:#c0f2e3;border-left:2px solid #78ceb7;background:#193338;margin-top:10px}
+:root {
+  --bg: #0a111a;
+  --panel: #121d29;
+  --soft: #1c2b39;
+  --line: #304353;
+  --muted: #a6bacb;
+  --ink: #ebf4fb;
+  --accent: #83e7d2;
+  --wa-recess: #0b151f;
+  --wa-raised: #192a38;
+  --wa-gold: #efc583;
+  --wa-edge: #3c5264;
+  --wa-selected: #193c40;
+  --wa-highlight: inset 0 1px 0 rgb(227 247 255 / .045);
+  --wa-chevron: linear-gradient(45deg, transparent 50%, #bbd0dd 50%), linear-gradient(135deg, #bbd0dd 50%, transparent 50%);
+}
+
+body { background: var(--bg); color: var(--ink); }
+body :is(button, select, input, textarea, canvas, summary, [tabindex]):focus-visible {
+  outline: 2px solid #98f7e0;
+  outline-offset: 2px;
+}
+.appbar {
+  height: 55px;
+  background: linear-gradient(102deg, #182b35 0%, #12202d 39%, #101d29 83%);
+  border-bottom: 1px solid #3c5160;
+}
+.brandmark {
+  color: #072b2d;
+  background: linear-gradient(135deg, #ccffeb, #84e7d1 55%, #56b5b4);
+  border: 1px solid #a8edda;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px #03121785, inset 0 1px 1px #e5fff49e;
+}
+.brand strong { color: #f3f8fc; }
+.brand strong span { color: #c2d4e0; }
+.workname { border-color: #415360; color: #c0d2db; }
+.header-actions button:not(.primary, .iconbtn) {
+  border-color: #354958;
+  background: #192a37;
+}
+.header-actions button:not(.primary, .iconbtn):hover { background: #263a47; }
+button.primary, button.cs-generate, .fab-source button.primary {
+  background: linear-gradient(145deg, #a3eed8, #71d6c3);
+  border-color: #87dec9;
+  color: #092c2d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .23);
+}
+button.primary:hover, button.cs-generate:hover, .fab-source button.primary:hover { background: #aff4df; }
+.modes {
+  height: 41px;
+  padding-inline: clamp(9px, 1.65vw, 27px);
+  gap: 2px;
+  scrollbar-width: thin;
+  background: #101b27;
+  border-color: #2d4051;
+}
+.modes > button {
+  position: relative;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0 clamp(9px, 1.05vw, 18px);
+  color: #b2c4d1;
+  font-size: .84rem;
+}
+.modes > button:hover { background: #1b2b37; color: #f2f8fc; }
+.modes > button.active {
+  background: linear-gradient(0deg, #1b3b42, #172934);
+  color: #a8f8e3;
+  box-shadow: inset 0 -2px 0 #7ee7cb;
+}
+
+/* The same cell, process and electrical selection remain visible in every view. */
+#designContext {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: 6px clamp(12px, 1.65vw, 27px);
+  background: linear-gradient(95deg, #172832, #162431 48%, #14242f);
+  border-bottom: 1px solid #3a4d5a;
+}
+#designContext .context-cell, #designContext .context-deck {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+}
+#designContext .context-cell { flex: 0 1 auto; }
+#designContext .context-cell > :is(label, span):first-child,
+#designContext .context-trace, #designContext .context-deck {
+  color: #aebfcb;
+  font-size: .79rem;
+  line-height: 1.35;
+}
+#designContext .context-cell strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #eaf5fa;
+  font-size: .91rem;
+  font-weight: 650;
+}
+#designContext .context-deck {
+  max-width: 33vw;
+  overflow-wrap: anywhere;
+  padding-left: clamp(12px, 1.5vw, 24px);
+  border-left: 1px solid #405261;
+}
+#designContext .context-trace {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-left: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+#designContext #trackingNet { max-width: min(19vw, 15rem); min-width: 6rem; }
+#designContext select, #packageBench select, #previewDock select {
+  appearance: none;
+  background-color: #111f2b;
+  background-image: var(--wa-chevron);
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  background-position: right 12px center, right 7px center;
+  color: #e0eef6;
+  border: 1px solid #405565;
+  border-radius: 5px;
+  min-height: 30px;
+  width: auto;
+  padding: 4px 25px 4px 9px;
+  font: 500 .83rem/1.25 "Segoe UI", sans-serif;
+}
+#designContext #preview3D {
+  min-height: 30px;
+  white-space: nowrap;
+  border-color: #43626a;
+  background: #1b343e;
+  color: #bcf0e5;
+}
+#designContext #preview3D:hover, #designContext #preview3D[aria-pressed=true],
+#designContext #preview3D[aria-expanded=true] { background: #254951; border-color: #689a99; }
+@media (min-width: 781px) {
+  .workspace { height: calc(100dvh - 173px); }
+  #lab { min-height: calc(100dvh - 173px); }
+}
+
+/* The instrument panels share one surface system; layer and trace colors carry circuit meaning. */
+.rail { background: var(--panel); }
+.canvashead, .dockhead, .inspecthead, .toolrow, .schematicbar {
+  background: #162531;
+  border-color: var(--line);
+}
+.canvashead { background: linear-gradient(115deg, #1a2b37, #14232f); }
+.canvashead h1, .labtop h1 { color: #eff7fc; letter-spacing: -.035em; }
+.canvashead .eyebrow, .labtop .eyebrow { color: #98c9ca; }
+.library .selectwrap select, .process select, .prop input {
+  border-color: #395063;
+  background-color: #111d29;
+  color: #d8e7f1;
+}
+.layerrow.active { background: #1b3c43; border-color: #3d646a; }
+.toolgroup button.active, .cs-tools button[aria-pressed=true] {
+  background: var(--wa-selected); color: #a0eedb; border-color: #486f73;
+}
+.hint, .probe-caption { background: #13232f; }
+.stage-label { background: #112430ec; border-color: #385260; color: #bfd2dd; }
+.stage-label b { color: #eaf7f8; }
+.rail .metric, .bench-metrics > div, .fab-stats, .cs-inspect, .pv .pv-section,
+.fab-source, .fab-report, .schematicbar, .capture {
+  background-color: var(--panel);
+  border-color: var(--line);
+  box-shadow: var(--wa-highlight);
+}
+.deviceid, .pin { background: #223543; color: #d4e5ed; }
+.rail :is(.prop, .logicrow, .device) { border-color: #2a3b49; }
+.schematic-scroll, #stage, .cs-sheet, .fab-preview, .fab-code textarea,
+.pv .pv-plot, .pv .pv-scroll, .spice { background-color: var(--wa-recess); }
+.spice, .proto { color: #b3dbd9; }
+#lab {
+  background: radial-gradient(ellipse at 70% 0, #172c38 0, transparent 42rem), var(--bg);
+  padding-top: 16px;
+}
+.labtop { gap: 12px; }
+footer { background: #111e29; border-color: #2e4252; }
+#labBody .physical-lab { --ph-edge:var(--line); --ph-sub:var(--muted); background: transparent; color: var(--ink); padding: 0; }
+.physical-lab :is(.ph-bar, .ph-data, .ph-figure, .ph-metric) {
+  border-color: var(--line); background: var(--panel);
+}
+.physical-lab .ph-viewtools, .physical-lab .ph-ports {
+  background: #15242f; border-color: var(--line);
+}
+.physical-lab .ph-scene { background-color: var(--wa-recess); }
+.physical-lab :is(.ph-note, figcaption, .ph-meta, label, output, .ph-chip) { color: #b6c8d5; }
+.physical-lab :is(input, select) { accent-color: var(--accent); }
+.physical-lab select {
+  background-color: var(--wa-recess); border-color: var(--wa-edge); color: var(--ink);
+}
+#labBody .pm-review, #labBody .pm-head, #labBody .pm-settings,
+#labBody .pm-selector, #labBody .pm-plate-tools, #labBody .pm-legend {
+  background-color: var(--panel); border-color: var(--line); color: var(--ink);
+}
+#labBody .pm-review .pm-card, #labBody .pv-action, #labBody .al-lab button,
+#panel .al-lab button { background:var(--soft); border-color:var(--wa-edge); color: var(--ink); }
+#labBody .pm-review .pm-card[aria-pressed=true], #labBody .pm-switch button[aria-pressed=true] {
+  background: var(--wa-selected); border-color: #699895; color: #bff4e7;
+}
+#labBody .al-lab .al-run, #labBody .al-tabs button[aria-pressed=true],
+#panel .al-lab .al-run, #panel .al-tabs button[aria-pressed=true] {
+  background: var(--accent); border-color: var(--accent); color: #0c302d;
+}
+#labBody .al-lab :is(.al-plot, .al-metrics > div, input[type=number], select),
+#panel .al-lab :is(.al-plot, .al-metrics > div, input[type=number], select) {
+  background: var(--wa-recess); border-color: var(--line); color: var(--ink);
+}
+:is(#labBody, #panel) .al-lab .al-plot input { accent-color: var(--accent); }
+#labBody .al-lab :is(label, p, small, .al-legend, .al-cursor) { color: var(--muted); }
+#labBody .al-lab .al-error { color: var(--wa-gold); }
+.fab-code textarea { border-color: var(--wa-edge); }
+
+/* Package assembly viewport. Its canvas owns the actual projected geometry. */
+#packageBench { width: 100%; min-width: 0; display: grid; gap: 12px; color: var(--ink); }
+.pkg-tools, .pkg-scene-controls, .pkg-presets, .pkg-actions, .pkg-links, .pkg-layers {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+}
+.pkg-tools {
+  justify-content: space-between;
+  background: linear-gradient(115deg, #192c39, #14232f);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; box-shadow: var(--wa-highlight);
+}
+.pkg-presets, .pkg-scene-controls { gap: 5px; }
+.pkg-tools label, .pkg-inspector label { color: #c3d3df; font-size: .86rem; }
+#packageBench :is(button, select) { min-height: 32px; }
+.pkg-tools button, .pkg-links button, .pkg-actions button, #previewDock button {
+  background: #1b2c39; border-color: var(--wa-edge); color: #dcebf2;
+  font-size: .84rem; padding: 5px 10px;
+}
+.pkg-tools button:hover, .pkg-links button:hover, .pkg-actions button:hover, #previewDock button:hover {
+  background: #29404e; border-color: #69818d;
+}
+#packageBench button[aria-pressed=true], #previewDock button[aria-pressed=true] {
+  background: #204349; border-color: #557f82; color: #b2f4e5;
+}
+.pkg-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+  align-items: start; gap: 12px; min-width: 0;
+}
+.pkg-viewport {
+  position: relative;
+  overflow: hidden; isolation: isolate; min-width: 0; border-radius: 9px;
+  background: radial-gradient(ellipse at center, #1a2b39, #0a151e 75%);
+  border: 1px solid #3e5464;
+  box-shadow: 0 6px 25px #02091050, var(--wa-highlight);
+}
+.pkg-viewport .pkg-canvas {
+  display: block; width: 100%; height: clamp(340px, 55dvh, 690px);
+  min-width: 0; touch-action: none; cursor: grab; outline-offset: -3px;
+}
+.pkg-viewport .pkg-canvas:active, #previewCanvas:active { cursor: grabbing; }
+.pkg-legend, .pkg-cameranote {
+  z-index: 1;
+  color: #c1d5df;
+  font: 500 .76rem/1.4 var(--mono);
+}
+.pkg-legend {
+  position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 5px 10px; max-width: calc(100% - 20px);
+  padding: 5px 8px; border: 1px solid #41525e; border-radius: 5px;
+  background: #0e1b25e8; pointer-events: none;
+}
+.pkg-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pkg-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.pkg-cameranote { padding: 7px 11px; background: #13222e; border-top: 1px solid var(--line); }
+.pkg-inspector {
+  min-width: 0; padding: 15px; border: 1px solid #374b5b; border-radius: 9px;
+  background: linear-gradient(160deg, #1b2e3a, #13212c 50%); box-shadow: var(--wa-highlight);
+}
+.pkg-inspector > * + * { margin-top: 12px; }
+.pkg-inspector :is(h2,h3) { font: 600 .98rem/1.35 Inter, "Segoe UI", sans-serif; color:#eff6fb; }
+.pkg-inspector .pkg-pinhead { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.pkg-pin-name { color: var(--wa-gold); font: 600 clamp(1.22rem, 1.7vw, 1.62rem)/1.15 var(--mono); overflow-wrap: anywhere; }
+.pkg-inspector p { color: #b5c8d5; font-size: .86rem; line-height: 1.45; }
+.pkg-inspector select { width: 100%; max-width: 100%; }
+.pkg-path { list-style: none; padding: 0; color: #d8e3eb; }
+.pkg-path li { position: relative; padding: 4px 0 5px 18px; font-size: .84rem; }
+.pkg-path li::before {
+  content: ""; width: 6px; height: 6px; position: absolute; left: 1px; top: .78em;
+  box-sizing: border-box; border: 1px solid #ecc687; background: #94754c; border-radius: 50%;
+}
+.pkg-path li:not(:last-child)::after {
+  content: ""; position: absolute; left: 3.5px; top: calc(.78em + 6px); bottom: -.78em;
+  width: 1px; background: #6f654e;
+}
+.pkg-links { align-items: stretch; }
+.pkg-links button { justify-content: center; flex: 1 1 auto; }
+.pkg-layers { gap: 7px 12px; }
+.pkg-layers label { display: inline-flex; align-items: center; gap: 5px; }
+.pkg-layers input { accent-color: var(--accent); }
+.pkg-meters { display: flex; flex-wrap: wrap; gap: 6px 16px; font: .8rem/1.45 var(--mono); color: #c1d4df; }
+.pkg-meters strong { color: #eff5f7; }
+#packageBench input[type=range] { accent-color: #80d8c6; }
+
+/* The floating physical view stays available while the active editor retains focus. */
+#previewDock {
+  position: fixed; z-index: 15; right: clamp(10px, 2vw, 30px); bottom: 40px;
+  width: min(365px, calc(100vw - 20px)); max-height: min(82dvh, 560px);
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  border: 1px solid #4b6875; border-radius: 10px;
+  background: #13232e; color: var(--ink);
+  box-shadow: 0 18px 50px #02080ca8, 0 2px 8px #0412209e, var(--wa-highlight);
+}
+#previewDock .preview-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; background: linear-gradient(120deg, #223945, #182a36);
+  border-bottom: 1px solid #3c5462;
+}
+#previewDock .preview-head :is(h2,h3,strong) { font: 600 .96rem/1.3 Inter, "Segoe UI", sans-serif; }
+#previewDock button { min-height: 27px; }
+#previewDock #previewCanvas { display: block; width: 100%; height: 205px; touch-action: none; cursor: grab; }
+#previewCaption { margin:0; padding: 8px 11px; display: block; border-top: 1px solid #324a58; font-size: .8rem; color: #bfced9; }
+#previewDock > :is(label,button,select) { margin: 0 0 8px 9px; font-size: .82rem; }
+#previewDock > div:has(>button):not(.preview-head) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 0 9px 8px;
+}
+
+@media(max-width:880px) {
+  .pkg-grid { grid-template-columns: minmax(0,1fr) minmax(205px, 245px); gap: 9px; }
+  .pkg-inspector { padding: 11px; }
+  #designContext { gap: 10px; }
+  #designContext .context-deck { max-width: 23vw; padding-left: 10px; }
+}
+@media(max-width:680px) {
+  .pkg-grid { grid-template-columns: minmax(0,1fr); }
+  .pkg-viewport .pkg-canvas { height: clamp(275px, 65vw, 390px); }
+  .pkg-tools { justify-content: flex-start; }
+  #designContext { flex-wrap: wrap; padding-block: 6px; gap: 5px 12px; }
+  #designContext .context-deck { max-width: 34vw; }
+  #designContext .context-trace { margin-left: 0; }
+  #designContext #trackingNet { max-width: 34vw; }
+  #designContext #preview3D { margin-left: auto; }
+  .labtop h1 { font-size: 1.38rem; }
+}
+@media(max-width:430px) {
+  .appbar { padding-inline: 9px; }
+  #designContext .context-cell { max-width: 66%; }
+  #designContext .context-deck { max-width: 30%; }
+  #designContext .context-trace { flex: 1 1 52%; }
+  #designContext #trackingNet { min-width: 5rem; }
+  .pkg-tools, .pkg-inspector { padding: 9px; }
+  #previewDock { bottom: 8px; }
+  #previewDock #previewCanvas { height: 158px; }
+}
+@media(forced-colors:active) {
+  .modes > button.active, #packageBench button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
+  #designContext select, #packageBench select, #previewDock select { appearance: auto; background-image:none; }
+}

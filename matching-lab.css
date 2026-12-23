@@ -1,0 +1,25 @@
+.mt-lab{display:grid;gap:14px;color:var(--ink,#e6f3ef);font:400 14px/1.5 Inter,"Segoe UI",sans-serif;min-width:0}
+.mt-lab .mt-head h2,.mt-lab .mt-head p,.mt-lab details p{margin:0}
+.mt-head h2{font-size:clamp(1.12rem,2.4vw,1.5rem);line-height:1.25}
+.mt-head p,.mt-lab details p{color:#b4c8cc}
+.mt-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,.42fr);gap:12px}
+.mt-map,.mt-controls,.mt-options button,.mt-readings{border:1px solid #36515a;border-radius:8px;background:#14242d}
+.mt-map{overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.mt-title,.mt-caption{display:flex;align-items:center;gap:15px;padding:10px 14px;flex-wrap:wrap}
+.mt-title{justify-content:space-between}.mt-title span,.mt-caption,.mt-kpi small{color:#b6cbd1;font-size:.82rem}
+.mt-map svg{display:block;width:100%;height:auto;min-height:170px;background:#182e37;touch-action:none;cursor:crosshair;flex:1}
+.mt-map .mt-nactive,.mt-map .mt-pactive{fill:#72b6a2;fill-opacity:.14;stroke:#779d94;stroke-width:1}.mt-map .mt-poly{fill:#d18384;fill-opacity:.24;stroke:#ba8588;stroke-opacity:.63;stroke-width:.8}
+.mt-map .mt-contact{fill:#b0c5d0;fill-opacity:.55}
+.mt-map .mt-unit,.mt-map .mt-compass{font:600 11px ui-monospace,Consolas,monospace;text-anchor:middle;stroke:#15232b;stroke-width:2.5;paint-order:stroke}
+.mt-map .mt-compass{font-size:9px;stroke:none;fill:#ceddd9;letter-spacing:.05em}
+.mt-caption{border-top:1px solid #34505a;gap:8px 16px}.mt-caption i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.mt-keyA{background:#72e4c5}.mt-keyB{background:#f2b56d}
+.mt-controls{display:grid;align-content:start;gap:17px;padding:16px}.mt-kpi{display:grid;gap:3px;padding-bottom:14px;border-bottom:1px solid #344a53}.mt-kpi span{font-weight:600}.mt-kpi strong{font:600 clamp(1.45rem,3vw,2rem)/1.25 ui-monospace,Consolas,monospace;color:#92ead2;overflow-wrap:anywhere}
+.mt-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;color:#d7e6e7}.mt-controls output{font:500 .88rem/1.5 ui-monospace,Consolas,monospace;color:#a5d8ce}
+.mt-controls input[type=range]{grid-column:1/-1;accent-color:#72e4c5;width:100%;min-width:0}
+.mt-options{display:flex;gap:8px;flex-wrap:wrap}.mt-options button{flex:1 1 130px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:8px 12px;font:inherit;color:#d9e9e7;cursor:pointer}
+.mt-options button b,.mt-readings b{font:600 .875rem/1.4 ui-monospace,Consolas,monospace;color:#9edecf}.mt-options button[aria-pressed=true]{border-color:#74d3ba;background:#1d393b}
+.mt-options button:focus-visible,.mt-controls input:focus-visible{outline:2px solid #99eddb;outline-offset:2px}
+.mt-readings{display:flex;gap:10px 24px;flex-wrap:wrap;padding:9px 14px}.mt-readings span{display:inline-flex;gap:9px;align-items:baseline}
+.mt-lab details{padding:0 2px}.mt-lab summary{font-weight:600;cursor:pointer}.mt-lab details p{margin-top:6px}
+@media(max-width:760px){.mt-work{grid-template-columns:minmax(0,1fr)}.mt-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mt-kpi{grid-column:1/-1}.mt-title,.mt-caption{padding:8px 10px}}
+@media(max-width:480px){.mt-controls{grid-template-columns:minmax(0,1fr)}.mt-map svg{min-height:152px}.mt-options button{flex-basis:45%;flex-wrap:wrap}.mt-readings{gap:6px 14px}}

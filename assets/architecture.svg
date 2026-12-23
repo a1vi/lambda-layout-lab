@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+  <title id="t">Lambda Layout architecture</title><desc id="d">The UI layers share an extracted project document and browser engines.</desc>
+  <defs><linearGradient id="panel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#151a2b"/><stop offset="1" stop-color="#272044"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#050711" flood-opacity=".35"/></filter></defs>
+  <rect width="1200" height="520" rx="26" fill="#0b0e17"/>
+  <g font-family="system-ui,Segoe UI,sans-serif">
+    <text x="60" y="55" fill="#c8c5ff" font-size="14" letter-spacing="2">LAMBDA LAYOUT · BROWSER ARCHITECTURE</text>
+    <g filter="url(#shadow)">
+      <rect x="55" y="84" width="1090" height="105" rx="18" fill="url(#panel)" stroke="#6e66d7"/>
+      <rect x="55" y="222" width="1090" height="105" rx="18" fill="#172433" stroke="#4fbe9b"/>
+      <rect x="55" y="360" width="1090" height="105" rx="18" fill="#242033" stroke="#d4a463"/>
+    </g>
+    <g fill="#f3f4ff"><text x="84" y="120" font-size="20" font-weight="700">Interactive workbench</text><text x="84" y="258" font-size="20" font-weight="700">Shared project + extraction model</text><text x="84" y="396" font-size="20" font-weight="700">Teaching engines</text></g>
+    <g fill="#aeb8cc" font-size="14"><text x="84" y="150">Layout · Schematic · Builder · PCells · Masks · Silicon · Package</text><text x="84" y="288">Project checkpoints · ports · nets · geometry · constraints · saved reviews</text><text x="84" y="426">Connectivity · DRC/LVS-style checks · SPICE estimate · GDSII writer · 3D stack</text></g>
+    <g fill="#74e8bf" font-size="13"><text x="850" y="123">cross-probe</text><text x="850" y="143">route assistant</text><text x="850" y="163">responsive UI</text></g>
+    <g fill="#c0f8e4" font-size="13"><text x="850" y="261">browser-local state</text><text x="850" y="281">JSON import / export</text><text x="850" y="301">constraint-aware review</text></g>
+    <g fill="#f3d29e" font-size="13"><text x="850" y="399">educational models</text><text x="850" y="419">open decks only</text><text x="850" y="439">not sign-off tooling</text></g>
+    <path d="M600 189V222M600 327V360" stroke="#a7a2ff" stroke-width="3" stroke-dasharray="6 8"/>
+  </g>
+</svg>

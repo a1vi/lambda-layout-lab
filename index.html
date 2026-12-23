@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171e">
+  <title>Lambda Layout · Analog layout workbench</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extended.css"><link rel="stylesheet" href="physical.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="linked.css">
+<link rel="stylesheet" href="capture.css"><link rel="stylesheet" href="fab.css">
+<link rel="stylesheet" href="assembly-theme.css"><link rel="stylesheet" href="matching-lab.css"><link rel="stylesheet" href="route-compare.css"><link rel="stylesheet" href="design-labs.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="projects.css"><link rel="stylesheet" href="pro-lab.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand"><svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true"><path fill="#a4a2ff" d="M5 5h12l14 26h-8L12 11H5z"/><path fill="#7974fa" d="M3 31l9-16 4 7-5 9z"/><path fill="#c4c4ff" d="M20 5h6l7 13h-6z"/></svg><strong>Lambda<span>Layout</span></strong></div>
+    <div class="project-choice"><div class="selectwrap"><i data-icon="chip"></i><select id="example" aria-label="Cell library"><option value="mirror">1:1 current mirror</option><option value="diffpair">Differential pair</option><option value="pcellmos">Multi-finger MOS</option><option value="routing">Inverter routing practice</option><option value="inverter">CMOS inverter</option><option value="rcfilter">RC low-pass filter</option><option value="nand">NAND gate</option><option value="nor">NOR2 gate</option><option value="tgate">Transmission gate</option><option value="pair">Hierarchical inverter pair</option><option value="nmos">NMOS transistor</option><option value="blank">Blank cell</option><option value="custom" hidden>Custom layout</option></select></div></div>
+      <section id="designContext" aria-label="Active design and cross-view probe">
+    <div class="context-cell"><span>Active cell</span><strong id="contextCell"></strong></div><span class="context-deck" id="contextDeck"></span>
+    <label class="context-trace">Follow net <select id="trackingNet" aria-label="Follow net across views"></select></label>
+    <button id="preview3D" aria-label="3D inspector" type="button" aria-controls="previewDock" aria-expanded="false"><i data-icon="cube"></i><span>3D inspector</span></button>
+  </section>
+    <div class="header-actions"><button id="projects" title="Projects, checks and instructions" aria-label="Projects"><i data-icon="book"></i>Projects</button><button hidden id="walk" aria-label="Analog layout walkthrough" title="Analog layout walkthrough"><i data-icon="book"></i><span>Walkthrough</span></button><button id="help" class="iconbtn" aria-label="Editor guide" title="Editor guide"><i data-icon="help"></i></button><button id="open" aria-label="Open layout"><i data-icon="open"></i><span>Open</span></button><button id="save" aria-label="Save layout" class="primary"><i data-icon="save"></i><span>Save layout</span></button><input id="file" type="file" multiple accept=".json,.mag" hidden></div>
+  </header>
+  <nav class="modes" aria-label="Workbench views"><button data-mode="layout" class="active">Layout</button><button data-mode="capture">Schematic editor</button><button data-mode="build">Layout builder</button><button data-mode="mask">Masks</button><button data-mode="schematic">Extracted schematic</button><button data-mode="verify">Verification</button><button data-mode="stack">Silicon stack</button><button data-mode="analog">Analog lab</button><button data-mode="analysis">Design analysis</button><button data-mode="package">Package</button></nav>
+
+  <section id="pjCoach" aria-label="Guided project" hidden></section>
+  <dialog id="pjDialog" aria-labelledby="pjTitle">
+    <header><h2 id="pjTitle"><i data-icon="chip"></i>Project center</h2><button type="button" class="pj-close" data-pj="close" aria-label="Close project center">×</button></header>
+    <nav id="pjTabs" aria-label="Project tools"></nav>
+    <div id="pjMessage" role="status" aria-live="polite"></div>
+    <div id="pjBody"></div>
+  </dialog>
+  <aside id="previewDock" hidden aria-label="Companion 3D inspector">
+    <div class="preview-head"><strong id="previewName">3D inspector</strong><button id="previewClose" aria-label="Close 3D inspector">×</button></div>
+    <label class="preview-choice">View <select id="previewKind"><option value="package">Package assembly</option><option value="stack">Silicon stack</option></select></label>
+    <div id="previewBody"></div>
+  </aside>
+  <main class="workspace">
+    <aside class="rail left">
+      <section class="library"><h2>Design tools</h2><button id="generate" class="wide generator-link" aria-label="Analog PCell generator"><i data-icon="plusbox"></i>PCell generator</button><button id="hierarchy" class="wide"><i data-icon="tree"></i>Cell hierarchy</button><button class="wide" type="button" id="routePractice" title="Open the inverter with an unfinished output connection"><i data-icon="route"></i>Routing practice</button></section>
+      <section class="layers-section"><div class="secthead"><h2>Layers <span id="layerCount"></span></h2><button type="button" id="layerSolo" title="Isolate the current layer" aria-pressed="false">Isolate</button></div><div id="layers"></div></section>
+      <section class="process"><div class="secthead"><h2>Process deck</h2><button id="deckEdit" class="textbtn">Manage</button></div><select id="deckSelect" aria-label="Active process deck"></select><div class="spec"><span>Grid unit</span><code id="gridUnit"></code></div></section>
+    </aside>
+    <section class="editor" aria-label="Layout editor">
+      <div class="canvashead"><div><h1 id="cellTitle">Matched current mirror</h1><div id="layoutTech" class="layout-tech"></div></div><div class="headtools"><button id="editMenu"><i data-icon="sliders"></i>Edit tools</button><button id="splitView" aria-label="Show schematic beside layout" title="Show schematic beside layout" aria-pressed="false">Split</button><button id="focusView" aria-label="Focus canvas" title="Focus canvas" aria-pressed="false"><i data-icon="focus"></i></button></div></div>
+      <div id="crumb" hidden></div><div class="toolrow"><div class="toolgroup" id="tools"></div><span class="divider"></span><button id="undo" class="iconbtn" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button><button id="redo" class="iconbtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><i data-icon="redo"></i></button></div>
+      <div id="toolOptions" class="tooloptions" hidden></div>
+      <div id="stage"><canvas id="canvas" tabindex="0" aria-label="Editable chip layout. Select a shape to inspect it, or use the Draw tool to drag a rectangle."></canvas><div class="canvas-controls"><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><span id="zoomText">100%</span><button id="plus" aria-label="Zoom in">+</button></div><button id="fit" title="Fit layout (F)" aria-label="Fit view"><i data-icon="fit"></i></button></div><div class="stage-label"><span></span><b id="cellCode">MIRROR</b><i>/</i> Top view</div><div class="scale"><span id="scaleMark"></span><code id="scaleText">10 λ</code></div></div>
+      <div class="hint"><i data-icon="mouse"></i><span id="hint"></span></div>
+    </section>
+    <aside class="rail right" aria-label="Schematic and inspector">
+      <section class="linked-dock" aria-label="Linked schematic"><header class="dockhead"><h2><i data-icon="link"></i>Linked schematic</h2><select id="dockSource" aria-label="Linked schematic view" hidden><option value="source">Source drawing</option><option value="extracted">Extraction</option></select><button id="dockExpand" title="Open full schematic" aria-label="Expand"><i data-icon="focus"></i></button></header>
+        <div id="linkedDiagram"></div>
+        <div class="probe-caption"><strong id="linkTitle">Hover a device or conductor.</strong><span id="linkDetail"></span></div>
+        <div class="route-strip"><label title="Show intended connections between disconnected conductors"><input id="airToggle" type="checkbox" checked> Airwires</label><output id="openCount"></output><button type="button" id="autoRoute">Auto-route</button><button type="button" id="findOpen" hidden>Find open</button></div>
+      </section>
+      <div class="inspect-scroll"><div class="inspecthead"><h2>Inspector</h2></div><div class="tabs" role="tablist" aria-label="Inspector"><button class="tab" role="tab" data-tab="overview">Overview</button><button class="tab" role="tab" data-tab="checks">Checks</button><button class="tab" role="tab" data-tab="spice">SPICE</button><button class="tab" role="tab" data-tab="scope">Scope</button></div><div id="panel" role="tabpanel"></div></div></aside>
+  </main>
+  <section id="lab" hidden><div class="labtop"><div><div class="eyebrow smallmono" id="labEyebrow"></div><h1 id="labTitle"></h1></div><button data-mode="layout">Back to layout</button></div><div id="labBody"></div></section>
+  <footer><span id="saved" role="button" tabindex="0" title="View local checkpoints"><span class="light"></span> Local workspace</span><button id="pjFooter" title="Review top-level project">Review project</button><button id="drcStatus"></button><span id="counts"></span><span id="coords">X 0λ &nbsp; Y 0λ</span></footer>
+<dialog id="generator" aria-labelledby="genTitle">
+    <div class="modalhead"><h2 id="genTitle">Analog PCell generator</h2><button class="iconbtn" id="closeGenerator" aria-label="Close device generator">×</button></div>
+    <form id="genForm">
+      <div class="generator-grid"><div class="genfields">
+        <label>Cell<select id="genKind"><option value="mirror">1:1 current mirror</option><option value="pair">Differential pair</option><option value="mos">Multi-finger MOS</option></select></label>
+        <div id="baseParams"><label>Device type<select id="genType"><option>NMOS</option><option>PMOS</option></select></label>
+        <div class="dimensions"><label>Finger W (λ)<input id="genW" type="number" required step="1" min="6" max="64" value="16"></label><label>Gate L (λ)<input id="genL" type="number" required step="1" min="2" max="12" value="4"></label></div>
+        <label id="fingerLabel">Number of fingers<input id="genF" type="number" min="1" max="12" step="1" value="4"></label>
+        <label id="patternLabel">Placement<select id="genPattern"><option value="centroid">Common centroid · AB / BA</option><option value="grouped">Grouped · AB / AB</option></select></label></div><div id="fabParams"></div>
+      </div><div class="generator-output"><div id="genPreview"></div><output id="genMsg" aria-live="polite"></output></div></div>
+      <div class="genactions"><button value="instance" type="submit">Place as instance</button><button class="primary" id="genOpen" value="open" type="submit">Open generated cell</button></div>
+    </form>
+  </dialog>
+  <dialog id="walkthrough" aria-labelledby="walkTitle"><div class="modalhead"><h2 id="walkTitle">Analog layout walkthrough</h2><button id="closeWalk" class="iconbtn" aria-label="Close walkthrough">×</button></div>
+    <p>Start with a current mirror or differential pair in the device generator. Each view reads the masks in your open cell.</p>
+    <div class="walksteps">
+      <button data-step="matching"><b>Explore current mirror matching</b><span>Drag a process gradient across the die and compare three placements.</span></button><button data-step="compare"><b>Compare layout delay</b><span>Freeze a waveform, edit a routed wire and locate the delay contributor.</span></button><button data-step="generate"><b>Generate matched devices</b><span>Change finger width or compare common-centroid and grouped placement.</span></button>
+      <button data-step="mask"><b>Inspect a mask plate</b><span>Isolate poly, switch polarity and register it against diffusion.</span></button>
+      <button data-step="verify"><b>Verify topology and matching</b><span>Compare the extracted circuit with its reference and inspect both group centers.</span></button>
+      <button data-step="analog"><b>Apply bias and measure</b><span>Sweep the mirror output or steer a differential tail current.</span></button>
+    </div>
+  </dialog>
+
+
+  <dialog id="actionsDialog"><div class="modalhead"><h2 id="actionTitle"></h2><button id="closeActions" aria-label="Close dialog">×</button></div><div id="actionBody"></div></dialog><input type="file" hidden id="deckFile" accept=".prm,.tech"><dialog id="guide"><div class="modalhead"><h2>Editor guide</h2><button id="closeHelp" class="iconbtn" aria-label="Close guide">×</button></div><p>Choose Projects in the header for guided lessons, checkpoints, design goals and step-by-step instructions.</p><p>In Schematic, place MOS devices, resistors, capacitors and ports. Use Wire to join terminals. Preview layout changes to check edits before you generate the masks. Match two same-type MOS devices to move them symmetrically in Layout.</p><p>In Analog lab, compare waveform delays before and after an edit, explore process gradients or tune a low-pass RC filter. In Silicon, use the playback controls to see how each fabrication step builds the cross-section.</p><p>Choose a layer and drag on the grid to draw. With Select active, click a shape to edit its dimensions in the inspector.</p><p>Hover a conductor or transistor channel to highlight it in the linked schematic. An amber airwire ends at a disconnected conductor assigned to the same intended net. Open Routing practice, then drag a Metal 1 route between the marked ends. Assign a Routing net in shape properties to guide your own unfinished routes.</p><p>Use Layout builder to elaborate MOS SPICE, map Boolean equations or synthesize scalar combinational Verilog. Build preview checks the generated masks and gives access to the schematic, layout and GDSII stream. Auto-route connects tagged open nets in the current cell. Undo reverses a routing pass.</p><dl><dt>Select / Draw / Pan</dt><dd>V / R / H</dd><dt>Route / Via / Ruler</dt><dd>W / I / K</dd><dt>Fit view</dt><dd>F</dd><dt>Cycle overlapping shapes</dt><dd>Alt + click</dd><dt>Delete selected shape</dt><dd>Delete</dd><dt>Zoom</dt><dd>Mouse wheel</dd><dt>Undo / Redo</dt><dd>Ctrl Z / Ctrl Shift Z</dd></dl><p>Shift-click shapes to select a group or drag a box in empty space. Edit tools contains transforms, arrays, guides and file exports. Cell hierarchy places reusable masters. Double-click an instance to edit its shared definition. Use Follow net to track a signal through masks, schematic, silicon and package. The 3D inspector stays beside your current view. In Package, select a lead or bond wire, then choose Locate in layout to trace its physical connection.</p></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script><script src="hierarchy.js"></script><script src="schematic.js"></script><script src="physical.js"></script><script src="analog.js"></script><script src="pro-cells.js"></script><script src="pro-mask.js"></script><script src="pro-verify.js"></script><script src="pro-tools.js"></script><script src="pro-bias.js"></script><script src="linked-layout.js"></script><script src="capture-model.js"></script><script src="capture-editor.js"></script><script src="fab-cells.js"></script><script src="fab-rtl.js"></script><script src="fab-spice.js"></script><script src="fab-gds.js"></script><script src="fab-route.js"></script><script src="fab-builder.js"></script><script src="package-scene.js"></script><script src="assembly.js"></script><script src="layout-changes.js"></script><script src="route-compare.js"></script><script src="matching-lab.js"></script><script src="filter-lab.js"></script><script src="workbench.js"></script><script src="project-checks.js"></script><script src="projects.js"></script><script src="pro-lab.js"></script><script src="app.js"></script>
+</body></html>

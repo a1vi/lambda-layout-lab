@@ -1,0 +1,24 @@
+/* Keep circuit feedback visible while the independently scrolling inspector is edited. */
+.rail.right{display:flex;flex-direction:column;overflow:hidden}
+.inspect-scroll{flex:1;min-height:115px;overflow:auto}
+.linked-dock{background:#15212c;border-bottom:1px solid #394b58;min-height:0;display:flex;flex-direction:column;flex:0 1 auto}
+.dockhead,.route-strip,.probe-caption{padding:8px 12px}.dockhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.dockhead h2{font-size:15px}
+#dockExpand{background:transparent;color:#b4c8d8;border:0;padding:3px 5px;min-height:25px;font-size:12px}
+#linkedDiagram{min-height:0}.linked-dock .schematic-scroll{background:#0c1822;border:0;border-top:1px solid #30414e;border-bottom:1px solid #30414e;height:clamp(155px,29dvh,340px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.linked-dock .schematic-scroll svg{width:100%;min-width:225px;max-width:none;height:auto;font-family:var(--mono)}
+#linkedDiagram>.empty{padding:12px}.probe-caption{min-height:56px;background:#13232d}.probe-caption strong{color:#a0efda;font:600 13px/1.35 var(--mono);display:block;overflow-wrap:anywhere}.probe-caption span{font-size:12px;line-height:1.4;color:#bbc9d6;display:block;overflow-wrap:anywhere}
+.route-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px;font-size:12px}.route-strip label{display:flex;align-items:center;gap:4px;color:#e1eaf0}.route-strip input{accent-color:#edc16c}.route-strip output{color:#afbfcc}.route-strip button{min-height:25px;font-size:12px;padding:2px 6px}.route-strip #findOpen{color:#ffd58b;border-color:#75613b}
+.schematic-scroll g.linked-active[data-kind=net]{color:#ffdd8b!important}.schematic-scroll g.linked-active[data-kind=net] path:not([stroke=transparent]){stroke:#ffcf75;stroke-width:3.5;opacity:1}.schematic-scroll g.linked-active[data-kind=net] circle{fill:#ffcf75}.schematic-scroll g.linked-active text{font-weight:700}.schematic-scroll g.linked-active[data-kind=device] .mos-hit{fill:#214c47;stroke:#7af4d4;stroke-width:1.4}.schematic-scroll g.linked-active[data-kind=device]{color:#aaf9e5!important}
+@media(min-width:1000px){.workspace{grid-template-columns:clamp(175px,15vw,235px) minmax(0,1fr) clamp(300px,26vw,415px)}}
+@media(min-width:781px) and (max-width:999px){.workspace{grid-template-columns:158px minmax(0,1fr) 252px}}
+@media(max-width:780px){
+  .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,32%);grid-template-areas:"library library" "editor circuit" "inspect inspect";height:auto;min-height:0}
+  .left{grid-area:library;flex-direction:row;flex-wrap:nowrap;height:auto;min-height:0;border-bottom:1px solid var(--line);overflow:hidden}
+  .left .library{padding:5px 7px;min-width:125px;width:32%;max-width:230px;display:block}.left .library h2{display:none}.left .selectwrap{margin:0}.left .wide{font-size:12px;min-height:24px;margin-top:3px}
+  .left .layers-section{width:auto;min-width:0;min-height:0;padding:6px;align-self:center}.left #layers{display:flex;overflow-x:auto}.left .layerrow{flex-shrink:0}.left .eye{display:none}.left .process{display:block;align-self:center;width:24%;margin:0;padding:6px;border-top:0}.left .process .spec{display:none}.left .process select{max-width:100%;padding:3px;font-size:12px}.left .process .secthead{gap:1px;flex-wrap:wrap}
+  .editor{grid-area:editor;height:65dvh;min-height:375px}.rail.right{display:contents}.linked-dock{grid-area:circuit;border-left:1px solid var(--line);min-width:0;height:65dvh;min-height:375px}.inspect-scroll{grid-area:inspect;overflow:visible;border-top:1px solid var(--line)}
+  .linked-dock #linkedDiagram{flex:1;overflow:hidden}.linked-dock .schematic-scroll{height:100%;max-height:none}.linked-dock .schematic-scroll svg{min-width:170px}.dockhead,.route-strip,.probe-caption{padding:6px}.dockhead{flex-wrap:wrap;gap:0 4px}.dockhead h2{font-size:13px}.route-strip output{font-size:11px}
+  .canvashead{gap:4px;flex-wrap:wrap;padding:6px 8px}.canvashead h1{font-size:18px}.headtools button{font-size:11px;min-height:24px}.toolrow .zoom{flex-shrink:0}.hint{min-height:32px}.headtools #fit i{width:13px}
+}
+@media(max-width:450px){.workspace{grid-template-columns:minmax(0,1fr) 132px}.linked-dock .schematic-scroll svg{min-width:158px}.left .process h2{display:none}.probe-caption strong{font-size:12px}.stage-label{top:4px;left:5px}.linked-dock .schematic-scroll{direction:ltr}}
+

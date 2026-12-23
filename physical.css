@@ -1,0 +1,40 @@
+.physical-lab{--ph-edge:#38453c;--ph-sub:#abb8ab;color:#eaf1e6;background:#141a16;font:14px/1.45 Inter,"Segoe UI",sans-serif;min-width:0;padding:14px;display:grid;gap:12px}
+.physical-lab *{box-sizing:border-box}
+.physical-lab .ph-bar,.physical-lab .ph-chips,.physical-lab .ph-fighead{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+.physical-lab .ph-fighead{justify-content:space-between;margin-bottom:7px}
+.physical-lab h3,.physical-lab h4{font:600 16px/1.4 Inter,"Segoe UI",sans-serif;margin:0}
+.physical-lab figure,.physical-lab form,.physical-lab p{margin:0}
+.physical-lab .ph-bar{padding:10px 13px;background:#202821;border:1px solid var(--ph-edge);border-radius:7px}
+.physical-lab label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#d8e2d5;white-space:normal}
+.physical-lab select{width:auto;max-width:210px;padding:6px 9px;appearance:auto;color:#eff4ea;background:#202922;border:1px solid #506150;border-radius:4px;font:inherit}
+.physical-lab input[type=range]{width:clamp(65px,9vw,125px);accent-color:#c6f58e;min-height:18px}
+.physical-lab input[type=checkbox]{accent-color:#c6f58e}
+.physical-lab output,.physical-lab .ph-meta{font:12px/1.4 ui-monospace,Consolas,monospace;color:#b7c8ad}
+.physical-lab output{min-width:32px}
+.physical-lab .ph-figure,.physical-lab .ph-data{border:1px solid var(--ph-edge);border-radius:7px;overflow:hidden;padding:12px;background:#171f19}
+.physical-lab .ph-scene{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 54%,#1c2925 0%,#14201b 65%,#111b16 100%);border-radius:4px}
+.physical-lab .ph-stackscene{max-height:390px;touch-action:pan-y;cursor:ew-resize}
+.physical-lab .ph-packscene{max-height:495px}
+.physical-lab .ph-slice{max-height:220px}
+.physical-lab .ph-scene text{font-family:ui-monospace,Consolas,monospace;pointer-events:none}
+.physical-lab .ph-note,.physical-lab figcaption{color:var(--ph-sub);font-size:13px;margin-top:7px}
+.physical-lab .ph-chips{gap:4px 14px;margin:8px 0 0}
+.physical-lab .ph-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#c5d1c3}
+.physical-lab .ph-chip i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.physical-lab .ph-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--ph-edge);border:1px solid var(--ph-edge);border-radius:5px;overflow:hidden;margin-top:8px}
+.physical-lab .ph-metric{background:#1c261f;display:grid;gap:2px;padding:9px 11px}
+.physical-lab .ph-metric span{color:#afbfad;font-size:12px}.physical-lab .ph-metric strong{font:500 14px/1.4 ui-monospace,Consolas,monospace}
+.physical-lab .ph-bias{margin-top:8px}.physical-lab .ph-ports{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(180px,1.2fr);gap:10px 24px;align-items:center}
+.physical-lab .ph-clamp{display:block;width:100%;max-width:300px;height:94px;background:#18231b}
+.physical-lab .ph-lead{cursor:pointer}.physical-lab .ph-lead:hover rect,.physical-lab .ph-lead:focus rect{stroke:#e5f5da;stroke-width:2}
+.ph-process{display:grid;gap:10px;padding:14px 16px;background:#15242f;border-top:1px solid #354953}
+.ph-processhead,.ph-transport{display:flex;align-items:center;gap:8px}
+.ph-processhead{justify-content:space-between}.ph-stepcount{font:13px ui-monospace,Consolas,monospace;color:#acc6cf}
+.ph-process .ph-transport button{min-height:31px;padding:4px 10px;white-space:nowrap}
+.ph-process .ph-transport [data-process="play"]{border-color:#50877e;color:#b8f2db}
+.physical-lab .ph-solid.ph-inspected polygon:last-child{stroke:#d5ffef;stroke-width:1.8}
+.ph-process .ph-transport input{flex:1;min-width:60px;max-width:none;width:auto;accent-color:#82ddc0}
+.ph-operation{border-left:3px solid #87d8bf;padding-left:10px}.ph-operation strong{font-size:15px;color:#e6f5f0}
+.ph-operation p{font-size:14px;color:#b8cbd3}.ph-process label{flex-wrap:wrap}
+@media(max-width:520px){.ph-process{padding:10px}.ph-process .ph-transport{flex-wrap:wrap}.ph-process .ph-transport input{flex-basis:100%}}
+@media(max-width:650px){.physical-lab{padding:7px;gap:8px}.physical-lab .ph-bar{padding:8px;gap:8px 12px}.physical-lab .ph-ports{grid-template-columns:1fr}.physical-lab .ph-figure,.physical-lab .ph-data{padding:8px}.physical-lab .ph-scene{min-height:130px}.physical-lab .ph-slice{min-height:100px}}
